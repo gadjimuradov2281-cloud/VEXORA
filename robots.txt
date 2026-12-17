@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://mahdivo.pages.dev/sitemap.xml
