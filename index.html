@@ -21,18 +21,47 @@ body{isolation:isolate}
 .tile,.tile *,a,button,[role=button]{-webkit-tap-highlight-color:transparent}
 .project:active{border-color:var(--accent)}
 .project:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-</style></head>
+</style><style>
+#services .grid{gap:20px;perspective:1500px}
+#services .tile{padding:0;border:1px solid #ca9b584d;background:linear-gradient(145deg,#fff1ce0f,transparent 58%),color-mix(in srgb,var(--panel) 76%,transparent);box-shadow:inset 0 1px #fff3,0 16px 38px #0002;backdrop-filter:blur(12px)}
+#services .tile a{height:100%;padding:23px}
+#services .num,#services .arrow{color:var(--accent)}
+#services .tile h3{border-top:1px solid #bb935f55;padding-top:20px;font-size:clamp(21px,2vw,27px)}
+#services .tile:after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(114deg,transparent 32%,#fff5d118 46%,transparent 55%);transform:translateX(-110%)}
+#services .tile.lit:after{animation:sweep 2.4s ease both}
+@keyframes sweep{to{transform:translateX(110%)}}
+.auIcon{display:block;width:min(100%,245px);aspect-ratio:1;margin:4px auto 15px;filter:drop-shadow(0 7px 10px #8f52112b)}
+.auNav{display:none}
+#goldEnd{padding:20px 0 46px;position:relative;text-align:center;overflow:hidden}
+#goldEnd canvas{display:block;width:min(94%,820px);margin:auto}
+#goldEnd span{font-size:12px;letter-spacing:.42em}
+#goldWave{display:block;width:100%;height:clamp(84px,14vw,164px);margin:24px auto -1px;pointer-events:none}
+#services{overflow:hidden;padding-bottom:0}
+.auMark{position:absolute;top:50%;left:50%;width:61%;transform:translate(-50%,-50%);pointer-events:none;filter:drop-shadow(0 9px 16px #ab681b55);opacity:0}
+@media(max-width:700px){
+ #services .grid{display:flex;overflow-x:auto;gap:14px;scroll-snap-type:x mandatory;scrollbar-width:none;margin:0 -16px;padding:12px 8vw 22px;perspective:none}
+ #services .tile{flex:0 0 84vw;scroll-snap-align:center;min-height:0}
+ #services .tile.pending{opacity:1;transform:none}
+ #services .section-head{margin-bottom:18px}
+ .auIcon{width:min(100%,51vw);margin:4px auto 14px}
+ .auNav{display:flex;justify-content:center;align-items:center;gap:22px;font:13px monospace}
+ .auNav button{background:var(--panel);color:var(--accent);border:1px solid #cea26966;border-radius:50%;width:46px;height:46px;font-size:22px}
+ #services .tile h3{font-size:23px}
+}
+@media(prefers-reduced-motion:reduce){#services .tile.lit:after{animation:none}}
+</style>
+</head>
 <body>
 <div class="progress" id="progress"></div><header class="nav"><div class="shell navin"><a class="logo" href="#home" aria-label="MAHDIVO — на главную"><span class="mark"><svg viewBox="0 0 64 48" aria-hidden="true"><defs><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#fafafa"/><stop offset=".48" stop-color="#777"/><stop offset=".7" stop-color="#ddd"/><stop offset="1" stop-color="#ae792e"/></linearGradient></defs><path d="M3 43 14 4 32 22 50 4 61 43 49 34 44 19 32 32 20 19 15 34Z M19 24 32 38 45 24 40 37 32 47 24 37Z" fill="url(#metal)" stroke="#d7a64e" stroke-width=".6"/></svg></span><span class="brand-lockup"><span>MAHDI<span class="brand-x">V</span>O<span class="accent">.</span></span><small>Digital Studio</small></span></a><nav class="navlinks" id="navlinks" aria-label="Основное меню"><a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#estimate">Стоимость</a><a href="#contact">Контакты</a></nav><div class="navright"><button class="iconbtn" id="theme" aria-label="Переключить тему">☀</button><a class="btn primary" href="#contact">Обсудить ↗</a><button class="iconbtn menu-toggle" id="menu" aria-label="Открыть меню" aria-expanded="false" aria-controls="navlinks">☰</button></div></div></header>
-<main><section class="shell hero" id="home"><div><div class="status"><span class="dot"></span>Открыт к новым проектам</div><h1 class="brand-hero" aria-label="MAHDIVO"><span class="brand-word">MAHDI<span class="brand-x">V</span>O</span></h1><div class="brand-subtitle">Digital Studio</div><div class="brand-tagline">Идеи. Код. Результат.</div><p>Создаю цифровые решения, которые делают сложное простым. Сайты, Telegram-приложения, автоматизация и искусственный интеллект.</p><div class="heroactions"><a class="btn primary" href="#contact">Запустить проект <span>↗</span></a><a class="btn" href="#projects">Смотреть проекты <span>↓</span></a></div></div><div class="visual" aria-hidden="true"><canvas id="orb"></canvas><div class="visual-label mono">MAHDIVO / 001<br>Digital Studio</div><div class="visual-index mono">● &nbsp; Interactive system<br>Design × Technology</div></div><div class="herofoot mono"><span>01 — Независимая разработка</span><span>SCROLL TO EXPLORE ↓</span></div></section>
+<main><section class="shell hero" id="home"><div><div class="status"><span class="dot"></span>Открыт к новым проектам</div><h1 class="brand-hero" aria-label="MAHDIVO"><span class="brand-word">MAHDI<span class="brand-x">V</span>O</span></h1><div class="brand-subtitle">Digital Studio</div><div class="brand-tagline">Идеи. Код. Результат.</div><p>Создаю цифровые решения, которые делают сложное простым. Сайты, Telegram-приложения, автоматизация и искусственный интеллект.</p><div class="heroactions"><a class="btn primary" href="#contact">Запустить проект <span>↗</span></a><a class="btn" href="#projects">Смотреть проекты <span>↓</span></a></div></div><div class="visual" aria-hidden="true"><canvas id="orb"></canvas><svg class="auMark" viewBox="0 0 500 384" aria-hidden="true"><defs><linearGradient id="auBody" x2=".95" y2=".43"><stop stop-color="#88501a"/><stop offset=".31" stop-color="#ffdf91"/><stop offset=".49" stop-color="#fffbdd"/><stop offset=".65" stop-color="#b97526"/><stop offset="1" stop-color="#fff5c3"/></linearGradient><linearGradient id="auSide" x2=".23" y2="1"><stop stop-color="#fff7cb"/><stop offset=".4" stop-color="#98521e"/><stop offset=".82" stop-color="#ffdb92"/><stop offset="1" stop-color="#9d621e"/></linearGradient></defs><g stroke="#ffdfa1" stroke-width="1.5"><path fill="#73451f" transform="translate(0 10)" d="M5 335L83 15 250 179 417 15 495 335 375 239 250 373 125 239Z"/><path fill="url(#auBody)" d="M5 335L83 15 250 179 417 15 495 335 375 239 250 373 125 239Z"/><path fill="url(#auSide)" d="M5 335L83 15 99 124Z M495 335L417 15 401 124Z M99 124L250 275 401 124 375 239 250 373 125 239Z"/><path fill="#fff5cf" opacity=".36" d="M83 15L250 179V275L99 124Z M250 275L401 124 375 239 250 373Z"/></g></svg><div class="visual-label mono">MAHDIVO / 001<br>Digital Studio</div><div class="visual-index mono">● &nbsp; Interactive system<br>Design × Technology</div></div><div class="herofoot mono"><span>01 — Независимая разработка</span><span>SCROLL TO EXPLORE ↓</span></div></section>
 <div class="ticker" aria-hidden="true"><div class="ticker-inner"><span>WEB DEVELOPMENT</span><b>✳</b><span>TELEGRAM MINI APPS</span><b>✳</b><span>AI & AUTOMATION</span><b>✳</b><span>DIGITAL DESIGN</span><b>✳</b><span>WEB DEVELOPMENT</span><b>✳</b><span>TELEGRAM MINI APPS</span><b>✳</b><span>AI & AUTOMATION</span><b>✳</b><span>DIGITAL DESIGN</span><b>✳</b></div></div>
 <section class="section" id="about"><div class="shell about reveal"><div><div class="eyebrow">01 / Обо мне</div><h2>Смысл<br>в деталях<span class="accent">.</span></h2></div><div><p>Меня зовут Махьди. MAHDIVO — мой персональный бренд. Здесь технологии встречаются с дизайном, а идеи превращаются в функциональные цифровые продукты. Работаю напрямую: от первого обсуждения до готового решения.</p><div class="chips"><span class="tag">Frontend</span><span class="tag">JavaScript</span><span class="tag">Telegram</span><span class="tag">AI integrations</span><span class="tag">UX/UI</span></div></div></div></section>
-<section class="section" id="services"><div class="shell"><div class="section-head reveal"><div><div class="eyebrow">02 / Услуги</div><h2>Что я создаю<span class="accent">.</span></h2></div><p>Решения под конкретную задачу — от лаконичной визитки до комплексной автоматизации.</p></div><div class="grid"><article class="tile reveal"><a href="#contact" data-service="site"><span class="num">01 / WEB</span><span class="arrow">↗</span><span class="glyph">◈</span><h3>Сайты и лендинги</h3><p>Адаптивные сайты, каталоги, портфолио, современный интерфейс и анимации.</p></a></article><article class="tile reveal"><a href="#contact" data-service="bot"><span class="num">02 / BOTS</span><span class="arrow">↗</span><span class="glyph">⌁</span><h3>Telegram-боты</h3><p>Заявки, каталоги, меню, уведомления и автоматизация коммуникаций.</p></a></article><article class="tile reveal"><a href="#contact" data-service="mini"><span class="num">03 / APPS</span><span class="arrow">↗</span><span class="glyph">▣</span><h3>Mini Apps</h3><p>Полноценные веб-интерфейсы внутри Telegram с удобным мобильным UX.</p></a></article><article class="tile reveal"><a href="#contact" data-service="ai"><span class="num">04 / INTELLIGENCE</span><span class="arrow">↗</span><span class="glyph">✳</span><h3>ИИ-интеграции</h3><p>Умные помощники, обработка текста и подключение подходящих AI-сервисов.</p></a></article><article class="tile reveal"><a href="#contact" data-service="auto"><span class="num">05 / SYSTEMS</span><span class="arrow">↗</span><span class="glyph">⤴</span><h3>Автоматизация</h3><p>Сбор заявок, интеграции, повторяющиеся процессы и инструменты для бизнеса.</p></a></article><article class="tile reveal"><a href="#contact" data-service="design"><span class="num">06 / DESIGN</span><span class="arrow">↗</span><span class="glyph">◐</span><h3>Цифровой дизайн</h3><p>Визуальная концепция, айдентика и продуманные интерфейсы.</p></a></article></div></div></section>
+<section class="section" id="services"><div class="shell"><div class="section-head reveal"><div><div class="eyebrow">02 / Услуги</div><h2>Что я создаю<span class="accent">.</span></h2></div><p>Решения под конкретную задачу — от лаконичной визитки до комплексной автоматизации.</p></div><div class="grid"><article class="tile reveal"><a href="#contact" data-service="site"><span class="num">01 / WEB</span><svg class="arrow" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg><canvas class="auIcon" aria-hidden="true"></canvas><h3>Сайты и лендинги</h3><p>Адаптивные сайты, каталоги, портфолио, современный интерфейс и анимации.</p></a></article><article class="tile reveal"><a href="#contact" data-service="bot"><span class="num">02 / BOTS</span><svg class="arrow" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg><canvas class="auIcon" aria-hidden="true"></canvas><h3>Telegram-боты</h3><p>Заявки, каталоги, меню, уведомления и автоматизация коммуникаций.</p></a></article><article class="tile reveal"><a href="#contact" data-service="mini"><span class="num">03 / APPS</span><svg class="arrow" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg><canvas class="auIcon" aria-hidden="true"></canvas><h3>Mini Apps</h3><p>Полноценные веб-интерфейсы внутри Telegram с удобным мобильным UX.</p></a></article><article class="tile reveal"><a href="#contact" data-service="ai"><span class="num">04 / INTELLIGENCE</span><svg class="arrow" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg><canvas class="auIcon" aria-hidden="true"></canvas><h3>ИИ-интеграции</h3><p>Умные помощники, обработка текста и подключение подходящих AI-сервисов.</p></a></article><article class="tile reveal"><a href="#contact" data-service="auto"><span class="num">05 / SYSTEMS</span><svg class="arrow" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg><canvas class="auIcon" aria-hidden="true"></canvas><h3>Автоматизация</h3><p>Сбор заявок, интеграции, повторяющиеся процессы и инструменты для бизнеса.</p></a></article><article class="tile reveal"><a href="#contact" data-service="design"><span class="num">06 / DESIGN</span><svg class="arrow" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 19L19 5M6 5H19V18"/></svg><canvas class="auIcon" aria-hidden="true"></canvas><h3>Цифровой дизайн</h3><p>Визуальная концепция, айдентика и продуманные интерфейсы.</p></a></article></div><div class="auNav"><button type="button" aria-label="Предыдущая услуга">←</button><span>01 / 06</span><button type="button" aria-label="Следующая услуга">→</button></div></div><canvas id="goldWave" aria-hidden="true"></canvas></section>
 <section class="section" id="projects"><div class="shell"><div class="section-head reveal"><div><div class="eyebrow">03 / Концепты</div><h2>Возможности<br>в действии<span class="accent">.</span></h2></div><p>Демонстрационные концепты показывают, какие решения можно разработать. Это не список подтверждённых клиентских работ.</p></div><div class="filters" aria-label="Фильтры проектов"><button class="filter" data-filter="all" aria-pressed="true">Все</button><button class="filter" data-filter="web" aria-pressed="false">Сайты</button><button class="filter" data-filter="telegram" aria-pressed="false">Telegram</button><button class="filter" data-filter="ai" aria-pressed="false">ИИ</button><button class="filter" data-filter="auto" aria-pressed="false">Автоматизация</button></div><div class="grid" id="projectgrid"></div></div></section>
 <section class="section" id="process"><div class="shell"><div class="section-head reveal"><div><div class="eyebrow">04 / Подход</div><h2>Как всё работает<span class="accent">.</span></h2></div></div><div class="process"><div class="step reveal"><span class="mono">01 — DISCOVER</span><h3>Обсуждение</h3><p>Выясняем цель, задачи, ограничения и предпочтения.</p></div><div class="step reveal"><span class="mono">02 — DESIGN</span><h3>Концепция</h3><p>Определяем структуру, стиль и функции будущего продукта.</p></div><div class="step reveal"><span class="mono">03 — BUILD</span><h3>Разработка</h3><p>Создаём интерфейс и логику, проверяем сценарии использования.</p></div><div class="step reveal"><span class="mono">04 — LAUNCH</span><h3>Запуск</h3><p>Финальная проверка, передача результата и обсуждение поддержки.</p></div></div></div></section>
 <section class="section" id="estimate"><div class="shell"><div class="section-head reveal"><div><div class="eyebrow">05 / Калькулятор</div><h2>Сколько стоит<br>твой проект<span class="accent">?</span></h2></div><p>Выбери параметры и получи предварительную оценку. Стоимость и сроки согласовываются лично.</p></div><div class="calc reveal"><div class="formpanel"><h3>Параметры проекта</h3><div class="fields"><div><label for="calcType">Тип проекта</label><select id="calcType"><option value="site">Сайт / лендинг</option><option value="bot">Telegram-бот</option><option value="mini">Telegram Mini App</option><option value="ai">ИИ-помощник</option><option value="auto">Автоматизация</option><option value="design">Дизайн</option></select></div><div><label for="complexity">Сложность</label><select id="complexity"><option value="1">Базовая</option><option value="1.6">Расширенная</option><option value="2.4">Индивидуальная</option></select></div><div><label for="speed">Срок</label><select id="speed"><option value="1">Обычный</option><option value="1.25">Приоритетный</option></select></div></div><div class="checks"><label class="check"><input type="checkbox" value="5000" data-feature="Анимации"> Расширенные анимации</label><label class="check"><input type="checkbox" value="7000" data-feature="Интеграции"> Интеграции</label><label class="check"><input type="checkbox" value="6000" data-feature="Панель управления"> Панель управления</label><label class="check"><input type="checkbox" value="3000" data-feature="Доп. оформление"> Доп. оформление</label></div></div><div class="estimate" aria-live="polite"><div><div class="mono">Предварительный бюджет</div><div class="price" id="price">15 000 ₽</div><p>Иллюстративные тарифы, не публичная оферта. Финальная цена зависит от технического задания.</p></div><div class="breakdown" id="breakdown"></div><button class="btn" id="calcOrder">Обсудить этот расчёт ↗</button></div></div></div></section>
 <section class="section" id="faq"><div class="shell faq"><div class="reveal"><div class="eyebrow">06 / Помощь</div><h2>Вопросы<span class="accent">.</span></h2><p style="margin-top:18px">Найди ответ в базе частых вопросов.</p><label for="faqSearch" style="margin-top:20px;margin-bottom:0">Поиск по вопросам</label><input id="faqSearch" type="search" placeholder="Например: оплата" autocomplete="off"></div><div id="faqList" class="reveal"><details><summary>Как заказать разработку?</summary><p>Заполни заявку на сайте или напиши напрямую в WhatsApp. Обсудим задачу, бюджет и желаемые сроки.</p></details><details><summary>Сколько времени занимает разработка?</summary><p>Это зависит от сложности. Сроки согласовываются после обсуждения требований, до начала работ.</p></details><details><summary>Как определяется стоимость и оплата?</summary><p>Калькулятор даёт ориентир. Условия оплаты и итоговая стоимость согласовываются индивидуально.</p></details><details><summary>Можно ли доработать существующий сайт или бот?</summary><p>Да, если есть доступ к исходному проекту и техническая возможность внести изменения. Сначала нужно оценить текущую реализацию.</p></details><details><summary>Нужна ли платная подписка?</summary><p>По возможности подбираются решения без регулярной оплаты. Для некоторых API, хостинга или доменов могут потребоваться отдельные расходы.</p></details><details><summary>Будет ли сайт работать на телефоне?</summary><p>Адаптивность закладывается в дизайн, а ключевые сценарии проверяются на разных размерах экрана.</p></details><p id="faqEmpty" hidden style="padding:20px 0">Ничего не найдено. Попробуй другое слово или напиши в WhatsApp.</p></div></div></section>
-<section class="section" id="contact"><div class="shell contact"><div class="reveal"><div class="eyebrow">07 / Контакты</div><h2>Давай создадим<br>что-то новое<span class="accent">.</span></h2><p>Расскажи о своей идее. Заявка формируется на сайте и отправляется тобой напрямую через WhatsApp.</p><a class="number" href="tel:+79286778111">+7 (928) 677-81-11</a><div class="actions"><a class="btn primary" href="https://wa.me/79286778111" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><button class="btn" id="copyPhone">Копировать номер</button></div></div><form class="formpanel reveal" id="brief"><h3>Обсудить проект</h3><div class="fields"><div><label for="name">Как к тебе обращаться</label><input id="name" maxlength="80" placeholder="Имя" autocomplete="given-name"></div><div><label for="service">Что нужно</label><select id="service" required><option value="">Выбрать услугу</option><option value="site">Сайт / лендинг</option><option value="bot">Telegram-бот</option><option value="mini">Telegram Mini App</option><option value="ai">ИИ-помощник</option><option value="auto">Автоматизация</option><option value="design">Дизайн</option><option value="other">Другое</option></select></div><div><label for="budget">Бюджет</label><select id="budget"><option>Обсудим</option><option>До 15 000 ₽</option><option>15 000–30 000 ₽</option><option>30 000–60 000 ₽</option><option>От 60 000 ₽</option></select></div><div><label for="deadline">Когда нужно</label><select id="deadline"><option>Обсудим</option><option>Как можно скорее</option><option>В течение месяца</option><option>Без спешки</option></select></div></div><label for="description">Описание задачи *</label><textarea id="description" required maxlength="1500" placeholder="Расскажи, какую задачу нужно решить..."></textarea><button type="submit" class="btn primary">Предпросмотр заявки ↗</button><p class="formnote">Сайт не хранит данные заявки на сервере. Сообщение откроется в WhatsApp только после подтверждения.</p></form></div></section></main>
+<section class="section" id="contact"><div class="shell contact"><div class="reveal"><div class="eyebrow">07 / Контакты</div><h2>Давай создадим<br>что-то новое<span class="accent">.</span></h2><p>Расскажи о своей идее. Заявка формируется на сайте и отправляется тобой напрямую через WhatsApp.</p><a class="number" href="tel:+79286778111">+7 (928) 677-81-11</a><div class="actions"><a class="btn primary" href="https://wa.me/79286778111" target="_blank" rel="noopener noreferrer">WhatsApp ↗</a><button class="btn" id="copyPhone">Копировать номер</button></div></div><form class="formpanel reveal" id="brief"><h3>Обсудить проект</h3><div class="fields"><div><label for="name">Как к тебе обращаться</label><input id="name" maxlength="80" placeholder="Имя" autocomplete="given-name"></div><div><label for="service">Что нужно</label><select id="service" required><option value="">Выбрать услугу</option><option value="site">Сайт / лендинг</option><option value="bot">Telegram-бот</option><option value="mini">Telegram Mini App</option><option value="ai">ИИ-помощник</option><option value="auto">Автоматизация</option><option value="design">Дизайн</option><option value="other">Другое</option></select></div><div><label for="budget">Бюджет</label><select id="budget"><option>Обсудим</option><option>До 15 000 ₽</option><option>15 000–30 000 ₽</option><option>30 000–60 000 ₽</option><option>От 60 000 ₽</option></select></div><div><label for="deadline">Когда нужно</label><select id="deadline"><option>Обсудим</option><option>Как можно скорее</option><option>В течение месяца</option><option>Без спешки</option></select></div></div><label for="description">Описание задачи *</label><textarea id="description" required maxlength="1500" placeholder="Расскажи, какую задачу нужно решить..."></textarea><button type="submit" class="btn primary">Предпросмотр заявки ↗</button><p class="formnote">Сайт не хранит данные заявки на сервере. Сообщение откроется в WhatsApp только после подтверждения.</p></form></div></section><div id="goldEnd"><a href="#home" aria-label="MAHDIVO — наверх"><canvas aria-hidden="true"></canvas><span>DIGITAL STUDIO</span></a></div></main>
 <footer class="shell footer"><a class="logo" href="#home"><span class="mark"><svg viewBox="0 0 64 48" aria-hidden="true"><defs><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#fafafa"/><stop offset=".48" stop-color="#777"/><stop offset=".7" stop-color="#ddd"/><stop offset="1" stop-color="#ae792e"/></linearGradient></defs><path d="M3 43 14 4 32 22 50 4 61 43 49 34 44 19 32 32 20 19 15 34Z M19 24 32 38 45 24 40 37 32 47 24 37Z" fill="url(#metal)" stroke="#d7a64e" stroke-width=".6"/></svg></span><span class="brand-lockup"><span>MAHDI<span class="brand-x">V</span>O<span class="accent">.</span></span><small>Digital Studio</small></span></a><span>© <span id="year">2026</span> MAHDIVO · Digital Studio</span><a href="#home">Наверх ↑</a></footer><div class="floating"><button id="top" class="iconbtn" aria-label="Вернуться наверх" hidden>↑</button><a class="btn primary" href="https://wa.me/79286778111" target="_blank" rel="noopener noreferrer">◉ WhatsApp</a></div><div class="toast" id="toast" role="status"></div><div class="modal" id="modal" hidden><div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><button class="iconbtn close" id="close" aria-label="Закрыть">×</button><div class="mono" id="modalTag"></div><h3 id="modalTitle"></h3><div id="modalContent"></div><a class="btn primary" id="modalAction" href="#contact">Обсудить проект ↗</a></div></div>
 <script>
 'use strict';
@@ -105,6 +134,11 @@ function draw(now){
  scrollBoost+=(target-scrollBoost)*min(1,dt*6)
  t+=dt*(1-.46*blend)
  const time=reduce?3.5:(t+scrollBoost)%12
+ const revealGold=smooth((time-1.42)/.92)*(1-smooth((time-4.1)/.92))*(1-blend)
+ const mark=visual.querySelector('.auMark')
+ mark.style.opacity=revealGold
+ mark.style.transform='translate(-50%,-50%) perspective(620px) rotateY('+((time-3.3)*38+px*21)+'deg) rotateX('+(py*16)+'deg)'
+ mark.style.filter='brightness('+(1+.15*sin(t*4))+') drop-shadow(0 8px 14px #c3863555)'
  const stage=time<2.35||time>11.25?0:time<4.8?1:time<6.45?2:3
  if(stage!==phase){
   phase=stage
@@ -159,7 +193,7 @@ function draw(now){
   if(e<1)continue
   buf[k]=light?154:255;buf[k+1]=light?95:175+e*.19;buf[k+2]=light?26:85+e*.26
  }
- ctx.putImageData(img,0,0)
+ ctx.putImageData(img,0,0);canvas.style.filter="brightness(1.07) drop-shadow(0 0 8px #f6b95166) opacity("+(1-revealGold*.92)+")"
 }
 function tick(now){
  if(document.hidden)return
@@ -178,4 +212,154 @@ if(!reduce){
 resume()
 })()
 </script>
-</body></html>
+<script>;(()=>{
+const tiles=[...document.querySelectorAll('#services .tile')],rail=document.querySelector('#services .grid'),nav=document.querySelector('.auNav')
+let sel=0
+function locate(){
+ let nearest=Infinity
+ tiles.forEach((el,i)=>{const r=el.getBoundingClientRect(),dist=Math.abs(r.left+r.width/2-innerWidth/2);if(!reduce)el.style.transform=innerWidth<=700?"perspective(850px) rotateY("+Math.max(-24,Math.min(24,(innerWidth/2-r.left-r.width/2)*.08))+"deg) scale("+(1-Math.min(.08,dist*.0003))+")":"";if(dist<nearest){nearest=dist;sel=i}})
+ nav.querySelector('span').textContent='0'+(sel+1)+'   /   06'
+}
+addEventListener('resize',locate);rail.addEventListener('scroll',locate,{passive:true})
+nav.querySelectorAll('button').forEach((el,i)=>el.onclick=()=>{
+ const next=tiles[(sel+(i?1:5))%6]
+ rail.scrollTo({left:rail.scrollLeft+next.getBoundingClientRect().left+next.offsetWidth/2-innerWidth/2,behavior:reduce?'instant':'smooth'})
+})
+locate()
+const {min,max,sin,cos,abs,sqrt,PI}=Math
+function ease(x){x=min(1,max(0,x));return x*x*(3-2*x)}
+const S=256,N=S*S
+function icon(c,key){
+ c.width=c.height=S
+ const g=c.getContext('2d',{willReadFrequently:true})
+ g.scale(S/400,S/400);g.strokeStyle=g.fillStyle='white';g.lineCap=g.lineJoin='round'
+ function box(x,y,w,h,r,l=0){g.beginPath();g.roundRect(x,y,w,h,r);if(l){g.lineWidth=l;g.stroke()}else g.fill()}
+ function path(d,l=0){const p=new Path2D(d);if(l){g.lineWidth=l;g.stroke(p)}else g.fill(p)}
+ if(key==='site'){
+ box(33,71,334,238,34,19);box(38,133,326,15,7)
+ for(let i=0;i<3;i++)box(59+i*29,98,15,15,7)
+ box(185,99,140,12,6);box(71,181,86,88,10,14)
+ box(185,179,103,15,7);box(185,213,74,14,7);box(185,248,53,14,7)
+ path('M264 215L371 272L331 283L363 338L333 356L301 298L273 332Z')
+ }else if(key==='bot'){
+ path('M46 177L346 62Q366 54 361 76L302 337Q298 355 281 342L178 266L128 309L109 216L46 194Q27 187 46 177Z',19)
+ path('M111 213L298 111L177 239L137 293Z')
+ }else if(key==='mini'){
+ box(101,39,198,322,37,22);box(166,65,68,14,7);box(165,315,70,12,6)
+ for(let i=0;i<4;i++)box(135+i%2*76,130+Math.floor(i/2)*78,53,53,13,i===0||i===3?0:12)
+ }else if(key==='ai'){
+ box(77,111,246,182,55,23);box(190,54,20,61,9);box(177,29,46,46,23)
+ for(const x of [36,364])box(x-13,160,26,82,13)
+ for(const x of [150,250])box(x-15,161,30,51,15)
+ path('M150 236 Q200 276 250 236',15);box(124,327,152,18,9)
+ }else if(key==='auto'){
+ box(153,39,94,83,20,18);box(34,264,103,85,20,18);box(263,264,103,85,20,18)
+ path('M200 128V190 M85 256V206Q85 190 101 190H299Q315 190 315 206V256',19)
+ path('M63 226L85 252L107 226M293 226L315 252L337 226',14)
+ }else{
+ path('M198 50L307 226L261 304H139L93 226Z',20);path('M198 58V182',16)
+ box(176,178,46,46,23,14);box(126,332,148,23,11)
+ path('M43 168Q55 52 199 52Q345 52 357 168',12)
+ for(const x of [43,357])box(x-18,151,36,36,8)
+ }
+ const data=g.getImageData(0,0,S,S),p=data.data
+ function distance(inside){
+  const a=new Float32Array(N)
+  for(let i=0;i<N;i++)a[i]=(p[4*i+3]>127)===inside?0:500
+  for(let i=S+1;i<N-S-1;i++)a[i]=min(a[i],a[i-1]+1,a[i-S]+1,a[i-S-1]+1.414,a[i-S+1]+1.414)
+  for(let i=N-S-2;i>S;i--)a[i]=min(a[i],a[i+1]+1,a[i+S]+1,a[i+S+1]+1.414,a[i+S-1]+1.414)
+  return a
+ }
+ const a=distance(false),b=distance(true),z=new Float32Array(N),h=new Float32Array(N),r=new Float32Array(N),phase=new Float32Array(N)
+ for(let i=0;i<N;i++){
+  const x=i%S-128,y=(i>>8)-128;r[i]=sqrt(x*x+y*y);phase[i]=Math.atan2(y,x)*4
+  a[i]-=b[i]
+ }
+ for(let pass=0;pass<4;pass++){
+  for(let i=S;i<N-S;i++)b[i]=(a[i-1]+a[i+1]+a[i-S]+a[i+S]+a[i]*2)/6
+  a.set(b)
+ }
+ p.fill(0)
+ return t=>{
+  const k=ease(t/1.04),wave=sin(4*t),shine=(t*.42%1)*408-75
+  for(let i=S;i<N-S;i++){
+   let x=i%S,y=i>>8,v=a[i]*k
+   if(k<1)v+=(1-k)*(46+11*sin(phase[i]+t*6)-r[i])*.66
+   if(v>-6)v+=(.7+4*(1-k))*sin(.08*x+t*4)*cos(.067*y-t*2)
+   z[i]=v;h[i]=sqrt(max(0,min(17,v+1)))*3.2
+  }
+  for(let i=2*S;i<N-2*S;i++){
+   const j=i*4,v=z[i];if(v<-.5){p[j+3]=0;continue}
+   const x=i%S,y=i>>8,dx=(h[i+2]-h[i-2])*.25+.16*sin(.053*x+2*t),dy=(h[i+2*S]-h[i-2*S])*.25+.17*cos(.05*x+.045*y+t*2.7),f=2/(1+dx*dx+dy*dy),u=dx*f,m=dy*f+.31*u+.12*sin(5*u+2*t)+.18*(f-1)
+   const L=.24+.2*u+.19*(f-1)+.67*max(0,1-abs(m+.53)*2.1)+.93*max(0,1-abs(m-.42)*4)+.57*max(0,1-abs(m-.79)*10)+.53*max(0,1-abs(m+.16)*14)+.51*max(0,1-abs(u-.77)*8)+.44*max(0,1-abs(x+.38*y-shine)/32)
+   p[j]=L*328+24;p[j+1]=L*210+max(0,L-.72)*85;p[j+2]=L*90+max(0,L-.63)*274;p[j+3]=(v+.5)*255
+  }
+  g.putImageData(data,0,0)
+ }
+}
+const scenes=new Map()
+function track(el,init){
+ const obj={init,active:false,started:0};scenes.set(el,obj)
+}
+tiles.forEach(el=>track(el,()=>icon(el.querySelector('canvas'),el.querySelector('a').dataset.service)))
+track(document.querySelector('#goldWave'),()=>{
+ const c=document.querySelector('#goldWave'),g=c.getContext('2d')
+ c.width=960;c.height=170
+ return t=>{
+ g.clearRect(0,0,960,170)
+ for(let n=0;n<5;n++){
+  let b=n*.86+t*.78
+  let grad=g.createLinearGradient(0,0,960,30)
+  for(let j=0;j<=96;j++){
+   let m=sin(j*.21+b+sin(j*.12-b)*2)+.18*cos(j*.53+b),l=.19+.36*(m+1)*.5+.68*max(0,1-abs(m-.66)*4)+.65*max(0,1-abs(m+.42)*8)
+   grad.addColorStop(j/96,'rgb('+[l*310,l*201,l*94+max(0,l-.7)*240].map(Math.round).join(',')+')')
+  }
+  g.beginPath()
+  for(let x=0;x<=960;x+=4)g.lineTo(x,62+24*n+32*sin(x*.011+b)+22*cos(x*.021-b)+6*sin(x*.032+2*b))
+  g.lineTo(960,190);g.lineTo(0,190);g.closePath();g.fillStyle=grad;g.fill();g.strokeStyle='#ffdc96';g.lineWidth=1.3;g.stroke()
+ }
+ }
+})
+track(document.querySelector('#goldEnd'),()=>{
+ const c=document.querySelector('#goldEnd canvas'),g=c.getContext('2d');c.width=1000;c.height=280
+ g.font='900 170px Arial,sans-serif';g.textAlign='center';g.fillText('MAHDIVO',500,202,929)
+ const p=g.getImageData(0,0,1000,280).data,pts=[]
+ for(let i=0;i<p.length;i+=8)if(p[i+3]&&Math.random()<.54)pts.push([i/4%1000,Math.floor(i/4000),Math.random(),Math.random()*6.28])
+ const grad=g.createLinearGradient(0,76,0,212);['#ad7331','#ffeac1','#fff9de','#cb8735','#fbd08a'].forEach((v,i)=>grad.addColorStop(i/4,v))
+ return t=>{
+  g.clearRect(0,0,1000,280);g.fillStyle=grad
+  for(const [x,y,r,a] of pts){
+   const b=1-ease((t-r*.55)/1.45),ang=a+t*2
+   g.fillRect(x+b*350*sin(ang),y+b*180*cos(ang),2.6,2.1)
+  }
+  if(t>1.55){g.globalAlpha=ease((t-1.55)/.65);g.fillText('MAHDIVO',500,202,929);g.globalAlpha=1}
+ }
+})
+const watch=new IntersectionObserver(entries=>{
+ for(const entry of entries){
+ const el=entry.target,obj=scenes.get(el)
+ obj.active=entry.isIntersecting
+ if(obj.active){
+ if(!obj.render)obj.render=obj.init()
+ obj.done=false;obj.started=performance.now();el.classList.add('lit');obj.render(reduce?3:0)
+ }else el.classList.remove('lit')
+ }
+ run()
+},{threshold:.17})
+let raf=0,last=0
+function run(){if(!reduce&&!raf&&!document.hidden)raf=requestAnimationFrame(loop)}
+function loop(now){
+ raf=0;let active=false
+ for(const obj of scenes.values())if(obj.active){
+ const age=(now-obj.started)/1000
+ if(obj.done)continue;obj.done=obj===scenes.get(document.querySelector("#goldEnd"))&&age>2.5&&now-last>54
+ if(now-last>54)obj.render(age)
+ active=true
+ }
+ if(now-last>54)last=now
+ if(active)run()
+}
+scenes.forEach((v,el)=>watch.observe(el))
+document.addEventListener('visibilitychange',run)
+})()
+</script></body></html>
