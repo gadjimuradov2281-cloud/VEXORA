@@ -14,6 +14,10 @@
 .visual .visual-index,.visual .visual-label{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
 .visual .visual-index{left:4%;bottom:4%}.visual .visual-label{right:4%;top:4%}
 @media(max-width:600px){.hero .visual{order:-1;width:min(83vw,36svh,360px);margin:-18px auto 10px}.hero .visual-index,.hero .visual-label{font-size:9px}.hero .visual-index{left:-6%}.hero .visual-label{right:-6%}}
+body{isolation:isolate}
+#orb{position:fixed;max-width:none;top:0;left:0;z-index:-1;pointer-events:none;transform-origin:0 0;will-change:transform,opacity}
+.visual{cursor:crosshair}
+.tile,.formpanel{background-color:color-mix(in srgb,var(--panel) 62%,transparent)}
 </style></head>
 <body>
 <div class="progress" id="progress"></div><header class="nav"><div class="shell navin"><a class="logo" href="#home" aria-label="MAHDIVO — на главную"><span class="mark"><svg viewBox="0 0 64 48" aria-hidden="true"><defs><linearGradient id="metal" x2="1" y2="1"><stop stop-color="#fafafa"/><stop offset=".48" stop-color="#777"/><stop offset=".7" stop-color="#ddd"/><stop offset="1" stop-color="#ae792e"/></linearGradient></defs><path d="M3 43 14 4 32 22 50 4 61 43 49 34 44 19 32 32 20 19 15 34Z M19 24 32 38 45 24 40 37 32 47 24 37Z" fill="url(#metal)" stroke="#d7a64e" stroke-width=".6"/></svg></span><span class="brand-lockup"><span>MAHDI<span class="brand-x">V</span>O<span class="accent">.</span></span><small>Digital Studio</small></span></a><nav class="navlinks" id="navlinks" aria-label="Основное меню"><a href="#about">Обо мне</a><a href="#services">Услуги</a><a href="#projects">Проекты</a><a href="#estimate">Стоимость</a><a href="#contact">Контакты</a></nav><div class="navright"><button class="iconbtn" id="theme" aria-label="Переключить тему">☀</button><a class="btn primary" href="#contact">Обсудить ↗</a><button class="iconbtn menu-toggle" id="menu" aria-label="Открыть меню" aria-expanded="false" aria-controls="navlinks">☰</button></div></div></header>
@@ -60,14 +64,43 @@ for(let i=0;i<N;i++){
  let x=rand()*410-205,y=abs(x)>136?390*(rand()-.5):121-abs(x)*2.25+(rand()-.5)*140
  points.set([tau*(i%cols)/cols,tau*Math.floor(i/cols)/rows,x,y,(rand()-.5)*100,rand()*tau,rand()],7*i)
 }
-let t=0,last=0,raf=0,on=true,mx=0,my=0,px=0,py=0,pulse=-5,scrollBoost=0,target=0
+let t=0,last=0,raf=0,mx=0,my=0,px=0,py=0,pulse=-5,scrollBoost=0,target=0
 const visual=canvas.parentElement,caption=visual.querySelector('.visual-label'),title=visual.querySelector('.visual-index')
-let phase=-1
+let phase=-1,blend=0,sectionTurn=0
+canvas.setAttribute('aria-hidden','true')
+document.body.prepend(canvas)
+const regions=$$('main .section')
+function layoutOrb(){
+ const r=visual.getBoundingClientRect(),w=document.documentElement.clientWidth,h=innerHeight
+ const light=document.documentElement.dataset.theme==='light'
+ const mobileLayout=w<=600
+ blend=smooth(scrollY/(mobileLayout?r.width*.8:r.height*.85))
+ let section=0
+ for(const region of regions){
+  const rect=region.getBoundingClientRect()
+  section+=smooth((h*.85-rect.top)/min(h*.72,rect.height))
+ }
+ sectionTurn=section
+ const d=min(w*1.52,h*1.06,1100),side=cos(section*PI)
+ const x=w*(.5+side*(mobileLayout?.32:.29)),y=h*(.52+.09*sin(section*PI))
+ const diameter=r.width+(d-r.width)*blend
+ const left=r.left*(1-blend)+(x-d/2)*blend
+ const top=r.top*(1-blend)+(y-d/2)*blend
+ canvas.style.width=canvas.style.height=size+'px'
+ canvas.style.transform='translate3d('+left+'px,'+top+'px,0) scale('+diameter/size+')'
+ canvas.style.opacity=1-min(1,blend*2.7)*(light?.84:.82)
+ target=blend*(1.4+section*2.35)
+}
+layoutOrb()
+if('ResizeObserver' in window)new ResizeObserver(layoutOrb).observe(document.body)
+addEventListener('resize',layoutOrb)
+addEventListener('scroll',layoutOrb,{passive:true})
+new MutationObserver(layoutOrb).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
 function draw(now){
  const dt=last?min(.06,(now-last)/1000):0
  last=now
  scrollBoost+=(target-scrollBoost)*min(1,dt*6)
- t+=dt
+ t+=dt*(1-.46*blend)
  const time=reduce?3.5:(t+scrollBoost)%12
  const stage=time<2.35||time>11.25?0:time<4.8?1:time<6.45?2:3
  if(stage!==phase){
@@ -79,7 +112,7 @@ function draw(now){
  const m=smooth((time-1.6)/1.45),fly=smooth((time-4.1)/1.45),ball=smooth((time-5.45)/1.75),back=smooth((time-10.4)/1.55)
  const shock=reduce?0:sin(PI*smooth((t-pulse)/1.35)),wave=sin(PI*m)
  px+=(mx-px)*.09;py+=(my-py)*.09
- let tilt=.6+t*.47,turn=.6*t,angle=(time-3.63)*.8,spin=wave*2.7+fly*3.1+ball*PI
+ let tilt=.6+t*.47,turn=.6*t,angle=(time-3.63)*.8,spin=sectionTurn*.76+wave*2.7+fly*3.1+ball*PI
  const ct=cos(tilt),st=sin(tilt),cr=cos(turn),sr=sin(turn),ca=cos(angle),sa=sin(angle),cs=cos(spin),ss=sin(spin)
  const az=px*.48,el=py*.4,cz=cos(az),sz=sin(az),ce=cos(el),se=sin(el)
  const scale=size/720*(1+.55*sin(PI*fly)+.12*shock),light=document.documentElement.dataset.theme==='light'
@@ -126,18 +159,17 @@ function draw(now){
  ctx.putImageData(img,0,0)
 }
 function tick(now){
- if(!on||document.hidden)return
- if(now-last>=(mobile?31:15))draw(now)
+ if(document.hidden)return
+ if(now-last>=(blend>.95?(mobile?39:31):(mobile?31:15)))draw(now)
  if(!reduce)raf=requestAnimationFrame(tick)
 }
-function resume(){cancelAnimationFrame(raf);last=0;if(on&&!document.hidden)raf=requestAnimationFrame(tick)}
+function resume(){cancelAnimationFrame(raf);last=0;if(!document.hidden)raf=requestAnimationFrame(tick)}
 if(!reduce){
- canvas.addEventListener('pointermove',e=>{const r=canvas.getBoundingClientRect();mx=(e.clientX-r.left)/r.width*2-1;my=(e.clientY-r.top)/r.height*2-1})
- canvas.onpointerleave=()=>{mx=my=0}
- canvas.onpointerdown=()=>{pulse=t}
- $('.heroactions .primary').addEventListener('pointerdown',()=>{pulse=t})
- addEventListener('scroll',()=>{if(on)target=min(3,scrollY/innerHeight*4)},{passive:true})
- if('IntersectionObserver' in window)new IntersectionObserver(([entry])=>{on=entry.isIntersecting;resume()}).observe(canvas)
+ addEventListener('pointermove',e=>{
+  mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1
+ },{passive:true})
+ document.addEventListener('pointerleave',()=>{mx=my=0})
+ addEventListener('pointerdown',()=>{pulse=t},{passive:true})
  document.addEventListener('visibilitychange',resume)
 }else new MutationObserver(resume).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']})
 resume()
